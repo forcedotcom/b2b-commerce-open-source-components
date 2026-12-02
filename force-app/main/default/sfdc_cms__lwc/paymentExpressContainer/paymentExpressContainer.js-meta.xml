@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <masterLabel>Payment Express Container</masterLabel>
+  <description>Loads a payment method set, renders the express checkout buttons, and creates payment intents for express payments.</description>
+  <apiVersion>67</apiVersion>
+  <isExposed>true</isExposed>
+</LightningComponentBundle>

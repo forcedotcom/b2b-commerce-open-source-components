@@ -1,0 +1,52 @@
+{
+  "type": "sfdc_cms__label",
+  "title": "paymentExpressContainer",
+  "contentBody": {
+    "labels": [
+      {
+        "name": "missingPaymentMethodSetKeyTitle",
+        "value": "Add a Payment Method Set"
+      },
+      {
+        "name": "missingPaymentMethodSetKeyDescription",
+        "value": "Group accepted payment methods that will be available to buyers during store checkout."
+      },
+      {
+        "name": "salesforcePaymentsNotLicensedTitle",
+        "value": "Salesforce Payments Not Licensed"
+      },
+      {
+        "name": "salesforcePaymentsNotLicensedDescription",
+        "value": "Please purchase Salesforce Payments License to use this component."
+      },
+      {
+        "name": "defaultComponentErrorTitle",
+        "value": "Salesforce Payments Error"
+      },
+      {
+        "name": "defaultComponentErrorDescription",
+        "value": "Please contact your administrator for additional details."
+      },
+      {
+        "name": "defaultExpressButtonsTitle",
+        "value": "Express Payments"
+      },
+      {
+        "name": "shippingMethodsMessage",
+        "value": "Getting shipping methods…"
+      },
+      {
+        "name": "finalAmountTitle",
+        "value": "Total"
+      },
+      {
+        "name": "productAmountTitle",
+        "value": "Order Value"
+      },
+      {
+        "name": "shippingAddressUnserviceable",
+        "value": "Cannot ship to the selected address."
+      }
+    ]
+  }
+}

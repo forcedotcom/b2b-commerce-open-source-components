@@ -1,0 +1,500 @@
+{
+  "type": "sfdc_cms__label",
+  "title": "paymentSheet",
+  "contentBody": {
+    "labels": [
+      {
+        "name": "amountItemDescription",
+        "value": "Item"
+      },
+      {
+        "name": "afterpayClearpayRedirect",
+        "value": "To complete your payment, you'll be redirected to Afterpay."
+      },
+      {
+        "name": "afterpayClearpayIconTitle",
+        "value": "Afterpay icon"
+      },
+      {
+        "name": "afterpayClearpayTitle",
+        "value": "Afterpay"
+      },
+      {
+        "name": "acssDebitIconTitle",
+        "value": "ACSS Debit icon"
+      },
+      {
+        "name": "acssDebitTitle",
+        "value": "Canadian Pre-Authorized Debit"
+      },
+      {
+        "name": "applePayRedirect",
+        "value": "To complete your payment, select a card when prompted."
+      },
+      {
+        "name": "applePayIconTitle",
+        "value": "Apple Pay icon"
+      },
+      {
+        "name": "applePayTitle",
+        "value": "Apple Pay"
+      },
+      {
+        "name": "bancontactRedirect",
+        "value": "To complete your payment, you'll be redirected to Bancontact."
+      },
+      {
+        "name": "bancontactIconTitle",
+        "value": "Bancontact icon"
+      },
+      {
+        "name": "bancontactTitle",
+        "value": "Bancontact"
+      },
+      {
+        "name": "creditCardNumber",
+        "value": "Card Number"
+      },
+      {
+        "name": "creditCardExpiry",
+        "value": "Expiration Date"
+      },
+      {
+        "name": "creditCardCvc",
+        "value": "CVV"
+      },
+      {
+        "name": "creditCardCvcTooltip",
+        "value": "Enter the 3 or 4-digit code found on the front or back of your card."
+      },
+      {
+        "name": "creditCardIconTitle",
+        "value": "Credit card icon"
+      },
+      {
+        "name": "creditCardTitle",
+        "value": "Credit Card"
+      },
+      {
+        "name": "creditCardNumberErrorMessage",
+        "value": "Enter a valid card number"
+      },
+      {
+        "name": "creditCardExpiryErrorMessage",
+        "value": "Enter a valid date"
+      },
+      {
+        "name": "creditCardCvvErrorMessage",
+        "value": "Enter a valid CVV"
+      },
+      {
+        "name": "epsRedirect",
+        "value": "To complete your payment, you'll be redirected to your bank."
+      },
+      {
+        "name": "epsIconTitle",
+        "value": "EPS icon"
+      },
+      {
+        "name": "epsTitle",
+        "value": "EPS"
+      },
+      {
+        "name": "epsBank",
+        "value": "Bank Name"
+      },
+      {
+        "name": "googlePayRedirect",
+        "value": "To complete your payment, select a card when prompted."
+      },
+      {
+        "name": "googlePayIconTitle",
+        "value": "Google Pay icon"
+      },
+      {
+        "name": "googlePayTitle",
+        "value": "Google Pay"
+      },
+      {
+        "name": "idealRedirect",
+        "value": "To complete your payment, you'll be redirected to your bank."
+      },
+      {
+        "name": "idealIconTitle",
+        "value": "iDEAL icon"
+      },
+      {
+        "name": "idealTitle",
+        "value": "iDEAL"
+      },
+      {
+        "name": "idealBank",
+        "value": "Bank Name"
+      },
+      {
+        "name": "klarnaRedirect",
+        "value": "To complete your payment, select an option and follow the prompts."
+      },
+      {
+        "name": "klarnaIconTitle",
+        "value": "Klarna icon"
+      },
+      {
+        "name": "klarnaTitle",
+        "value": "Klarna"
+      },
+      {
+        "name": "sepaDebitIban",
+        "value": "IBAN"
+      },
+      {
+        "name": "sepaDebitIbanErrorMessage",
+        "value": "Enter a valid International Bank Account Number (IBAN)"
+      },
+      {
+        "name": "sepaDebitIconTitle",
+        "value": "SEPA Debit icon"
+      },
+      {
+        "name": "sepaDebitTitle",
+        "value": "SEPA Debit"
+      },
+      {
+        "name": "sepaDebitMandate",
+        "value": "By providing your IBAN and confirming this payment, you are authorizing our company and {0}, our payment service provider, to send instructions to your bank to debit your account in accordance with those instructions. You are entitled to a refund from your bank under the terms and conditions of your agreement with your bank. A refund must be claimed within eight weeks starting from the date on which your account was debited."
+      },
+      {
+        "name": "missingPaymentMethodSetKeyTitle",
+        "value": "Add a Payment Method Set"
+      },
+      {
+        "name": "missingPaymentMethodSetKeyDescription",
+        "value": "Group accepted payment methods that will be available to buyers during store checkout."
+      },
+      {
+        "name": "salesforcePaymentsNotLicensedTitle",
+        "value": "Salesforce Payments Not Licensed"
+      },
+      {
+        "name": "salesforcePaymentsNotLicensedDescription",
+        "value": "Please purchase Salesforce Payments License to use this component."
+      },
+      {
+        "name": "defaultComponentErrorTitle",
+        "value": "Salesforce Payments Error"
+      },
+      {
+        "name": "defaultComponentErrorDescription",
+        "value": "Please contact your administrator for additional details."
+      },
+      {
+        "name": "savePaymentMethodForFutureUse",
+        "value": "Save this payment method for future use"
+      },
+      {
+        "name": "makePaymentMethodDefault",
+        "value": "Save as default payment method"
+      },
+      {
+        "name": "savedPaymentMethodEndingWith",
+        "value": "ending in {0}"
+      },
+      {
+        "name": "savedPaymentMethodDefault",
+        "value": "Default"
+      },
+      {
+        "name": "cardTypeIconTitle",
+        "value": "{0} icon"
+      },
+      {
+        "name": "cardTypeVisa",
+        "value": "Visa"
+      },
+      {
+        "name": "cardTypeMastercard",
+        "value": "Master Card"
+      },
+      {
+        "name": "cardTypeAmex",
+        "value": "American Express"
+      },
+      {
+        "name": "cardTypeDiners",
+        "value": "Diners"
+      },
+      {
+        "name": "cardTypeJcb",
+        "value": "JCB"
+      },
+      {
+        "name": "cardTypeDiscover",
+        "value": "Discover"
+      },
+      {
+        "name": "cardTypeUnionpay",
+        "value": "Unionpay"
+      },
+      {
+        "name": "auBecsDebitAuthorizationMandate",
+        "value": "By providing your bank account details and confirming this payment, you agree to this Direct Debit Request and the <a href=\"{0}\">Direct Debit Request service agreement</a>, and authorise Stripe Payments Australia Pty Ltd ACN 160 180 343 Direct Debit User ID number 507156 (\"Stripe\") to debit your account through the Bulk Electronic Clearing System (BECS) on behalf of (the “Merchant”) for any amounts separately communicated to you by the Merchant. You certify that you are either an account holder or an authorised signatory on the account listed above."
+      },
+      {
+        "name": "auBecsDebitIconTitle",
+        "value": "BECS icon"
+      },
+      {
+        "name": "auBecsDebitTitle",
+        "value": "BECS Debit"
+      },
+      {
+        "name": "nzBecsDebitIconTitle",
+        "value": "NZ BECS Debit icon"
+      },
+      {
+        "name": "nzBecsDebitTitle",
+        "value": "NZ BECS Debit"
+      },
+      {
+        "name": "bacsDebitIconTitle",
+        "value": "Bacs icon"
+      },
+      {
+        "name": "bacsDebitTitle",
+        "value": "Bacs"
+      },
+      {
+        "name": "paypalTitle",
+        "value": "PayPal"
+      },
+      {
+        "name": "paypalIconTitle",
+        "value": "PayPal icon"
+      },
+      {
+        "name": "paypalRedirect",
+        "value": "You'll be redirected to PayPal where you will complete your order."
+      },
+      {
+        "name": "usBankAccountTitle",
+        "value": "ACH/Bank Account"
+      },
+      {
+        "name": "usBankAccountPaymentMethodTitle",
+        "value": "ACH/{0}"
+      },
+      {
+        "name": "venmoTitle",
+        "value": "Venmo"
+      },
+      {
+        "name": "venmoIconTitle",
+        "value": "Venmo icon"
+      },
+      {
+        "name": "venmoRedirect",
+        "value": "You'll be redirected to Venmo where you will complete your order."
+      },
+      {
+        "name": "viewAll",
+        "value": "View all ({0} more)"
+      },
+      {
+        "name": "finalAmountTitle",
+        "value": "Total"
+      },
+      {
+        "name": "adyen_creditCardNameOnCard",
+        "value": "Name on card"
+      },
+      {
+        "name": "adyen_creditCardNameOnCardErrorMessage",
+        "value": "Enter name as shown on card"
+      },
+      {
+        "name": "adyen_bankAccountTitle",
+        "value": "Bank Account Details"
+      },
+      {
+        "name": "adyen_usBankAccountHolderName",
+        "value": "Account Holder"
+      },
+      {
+        "name": "adyen_usBankAccountHolderPlaceholder",
+        "value": "Enter a name..."
+      },
+      {
+        "name": "adyen_usBankAccountNumber",
+        "value": "Account Number"
+      },
+      {
+        "name": "adyen_usBankAccountRoutingNumber",
+        "value": "Bank Routing Number"
+      },
+      {
+        "name": "adyen_usBankAccountHolderNameErrorMessage",
+        "value": "Enter a valid account holder name"
+      },
+      {
+        "name": "adyen_usBankAccountNumberErrorMessage",
+        "value": "Enter a valid account number and try again"
+      },
+      {
+        "name": "adyen_usBankAccountRoutingNumberErrorMessage",
+        "value": "Enter a valid routing number and try again"
+      },
+      {
+        "name": "adyen_usSavedBankAccount",
+        "value": "ACH Account Details"
+      },
+      {
+        "name": "adyen_sepaDebitHolderName",
+        "value": "Account Holder"
+      },
+      {
+        "name": "adyen_sepaDebitHolderPlaceholder",
+        "value": "Enter a name..."
+      },
+      {
+        "name": "adyen_bacsAccountHolderName",
+        "value": "Account Holder Name"
+      },
+      {
+        "name": "adyen_bacsAccountHolderNameErrorMessage",
+        "value": "Enter a valid account holder name."
+      },
+      {
+        "name": "adyen_bacsAccountNumber",
+        "value": "Account Number"
+      },
+      {
+        "name": "adyen_bacsAccountNumberErrorMessage",
+        "value": "Enter a valid account number."
+      },
+      {
+        "name": "adyen_bacsSortCode",
+        "value": "Sort Code"
+      },
+      {
+        "name": "adyen_bacsSortCodeErrorMessage",
+        "value": "Enter a valid sort code."
+      },
+      {
+        "name": "adyen_bacsEmailAddress",
+        "value": "Email"
+      },
+      {
+        "name": "adyen_bacsAmountDeductionConsent",
+        "value": "I agree to the deduction of the total amount from my bank account."
+      },
+      {
+        "name": "adyen_bacsAuthorizeConsent",
+        "value": "I confirm that the account is in my name and I am the sole signatory authorized to conduct Direct Debit transactions on this account."
+      },
+      {
+        "name": "adyen_allFieldsRequired",
+        "value": "All fields are required unless marked otherwise."
+      },
+      {
+        "name": "adyen_paymentSuccessful",
+        "value": "Payment was completed"
+      },
+      {
+        "name": "adyen_paymentRefused",
+        "value": "Payment refused"
+      },
+      {
+        "name": "adyen_paymentFailed",
+        "value": "Payment failed"
+      },
+      {
+        "name": "adyen_paymentFailedUnknownError",
+        "value": "We couldn't process your payment. Try again later."
+      },
+      {
+        "name": "adyen_errorTitle",
+        "value": "Error"
+      },
+      {
+        "name": "adyen_savedPaymentMethodDefault",
+        "value": "{0} (Default)"
+      },
+      {
+        "name": "adyen_klarnaPayLaterRedirect",
+        "value": "To complete your payment, select an option and follow the prompts."
+      },
+      {
+        "name": "adyen_klarnaPayLaterIconTitle",
+        "value": "Klarna icon"
+      },
+      {
+        "name": "adyen_klarnaPayLaterTitle",
+        "value": "Klarna Pay Later"
+      },
+      {
+        "name": "adyen_bancontactMobileRedirect",
+        "value": "To complete your payment, you'll be redirected to Bancontact."
+      },
+      {
+        "name": "adyen_bancontactMobileIconTitle",
+        "value": "Bancontact Mobile icon"
+      },
+      {
+        "name": "adyen_bancontactMobileTitle",
+        "value": "Bancontact Mobile"
+      },
+      {
+        "name": "adyen_klarnaPayNowRedirect",
+        "value": "To complete your payment, select an option and follow the prompts."
+      },
+      {
+        "name": "adyen_klarnaPayNowIconTitle",
+        "value": "Klarna Pay Now icon"
+      },
+      {
+        "name": "adyen_klarnaPayNowTitle",
+        "value": "Klarna Pay Now"
+      },
+      {
+        "name": "adyen_klarnaPayInInstallmentsRedirect",
+        "value": "To complete your payment, select an option and follow the prompts."
+      },
+      {
+        "name": "adyen_klarnaPayInInstallmentsIconTitle",
+        "value": "Klarna Pay in Installments icon"
+      },
+      {
+        "name": "adyen_klarnaPayInInstallmentsTitle",
+        "value": "Klarna Pay in Installments"
+      },
+      {
+        "name": "adyen_affirmRedirect",
+        "value": "To complete your payment, you'll be redirected to Affirm."
+      },
+      {
+        "name": "adyen_affirmIconTitle",
+        "value": "Affirm icon"
+      },
+      {
+        "name": "adyen_affirmTitle",
+        "value": "Affirm"
+      },
+      {
+        "name": "cancelLabel",
+        "value": "Cancel"
+      },
+      {
+        "name": "addLabel",
+        "value": "Save"
+      },
+      {
+        "name": "Stripe",
+        "value": "Stripe"
+      },
+      {
+        "name": "Adyen",
+        "value": "Adyen"
+      }
+    ]
+  }
+}

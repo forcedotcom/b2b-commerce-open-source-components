@@ -1,0 +1,37 @@
+.text-block {
+    position: relative;
+    margin: var(--dxp-g-spacing-small, 0.75rem) 0;
+    padding: var(--dxp-g-spacing-large, 1.5rem);
+    border-color: var(--com-c-checkout-section-accordion-separators-summary-border-color, #707275);
+    border-width: var(--com-c-checkout-section-accordion-separators-summary-border-width, 1px);
+    border-style: var(---com-c-checkout-section-accordion-separators-summary-border-style, solid);
+    border-radius: var(--com-c-checkout-section-accordion-separators-summary-border-radius, 0.25rem);
+}
+.text-block .heading {
+    position: absolute;
+    top: 0;
+    left: var(--dxp-g-spacing-xsmall, 0.5rem);
+    transform: translateY(-50%);
+    padding: 0 var(--dxp-g-spacing-xsmall, 0.5rem);
+    color: var(--dxp-s-body-text-color, #1c1c1c);
+    font-size: var(--dxp-s-body-font-size, 0.875rem);
+    line-height: var(--dxp-s-body-line-height, 1.28);
+    background-color: var(--dxp-g-root);
+    user-select: none;
+    white-space: nowrap;
+    max-width: calc(100% - 2 * var(--dxp-g-spacing-xsmall, 0.5rem));
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.label-block {
+    height: 0px;
+}
+.express-block {
+    visibility: hidden;
+}
+.section-label {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}

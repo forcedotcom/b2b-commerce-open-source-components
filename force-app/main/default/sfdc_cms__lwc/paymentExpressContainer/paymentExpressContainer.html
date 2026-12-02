@@ -1,0 +1,37 @@
+<template lwc:render-mode="light">
+    <template lwc:if={showEmptyState}>
+        <div>
+            <site-payment-emptystate empty-state-title={emptyStateTitle}></site-payment-emptystate>
+        </div>
+    </template>
+    <template lwc:elseif={paymentMethodSetLoaded}>
+        <div class={expressBlockClass}>
+            <template lwc:if={showBorderAndLabel}>
+                <h2 class={sectionLabelClass}>{_sectionLabel}</h2>
+            </template>
+            <site-payment-express-buttons
+                amount={amount}
+                button-shape={buttonShape}
+                button-size={buttonSize}
+                applepay-color={applepayColor}
+                googlepay-color={googlepayColor}
+                paypal-color={paypalColor}
+                venmo-color={venmoColor}
+                applepay-label={applepayLabel}
+                googlepay-label={googlepayLabel}
+                paypal-label={paypalLabel}
+                venmo-label={venmoLabel}
+                currency={currency}
+                payment-redirect-return-url={paymentRedirectReturnUrl}
+                payment-method-set={paymentMethodSet}
+                create-intent-call-back={createPaymentIntent}
+                shipping-address-required={shippingAddressRequired}
+                email-address-required={emailAddressRequired}
+                phone-number-required={phoneNumberRequired}
+                shipping-updates={shippingUpdates}
+                use-manual-capture={useManualCapture}
+                labels={labels}
+                maximum-button-count={maximumButtonCount}></site-payment-express-buttons>
+        </div>
+    </template>
+</template>

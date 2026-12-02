@@ -435,15 +435,15 @@ export default class CheckoutPaymentByExpress extends LightningElement {
   setShippingUpdates(availableDeliveryMethods) {
     const lineItems = [];
     lineItems.push({
-      name: this.labels?.productAmountTitle,
+      name: this.labels?.productAmountTitle ?? '',
       amount: Number(this._totalProductAmount)
     });
     lineItems.push({
-      name: this.labels?.taxTitle,
+      name: this.labels?.taxTitle ?? '',
       amount: Number(this._totalTaxAmount)
     });
     lineItems.push({
-      name: this.labels?.shippingTitle,
+      name: this.labels?.shippingTitle ?? '',
       amount: Number(this._shippingPrice)
     });
     this._expressShippingUpdates = {
