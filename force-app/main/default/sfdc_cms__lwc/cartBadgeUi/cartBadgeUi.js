@@ -1,14 +1,14 @@
 import { LightningElement, wire, api } from 'lwc';
 import { NavigationContext, generateUrl, navigate } from 'lightning/navigation';
 import { CartStatusAdapter, cartStatusUpdate, getCarts } from 'commerce/checkoutCartApi';
-import { AppContextAdapter } from 'commerce/contextApi';
+import { SessionContextAdapter } from 'commerce/contextApi';
 import generateLabel from './textGenerator';
 import { generateStyleProperties } from 'experience/styling';
 import Toast from 'site/commonToast';
 import { preserveGuestCartErrorTitle, preserveGuestCartErrorMessage, viewAllCartsLabel, itemsLabel, defaultCartLabel, loadingCartsLabel, loadCartsErrorLine1, loadCartsErrorLine2 } from './labels';
 import BasePath from '@salesforce/community/basePath';
 import { getCartMenuLabel, getTruncatedName } from 'site/cartAddToSecondaryCart';
-import { MAX_CART_LIST_ITEMS, MAX_SECONDARY_CARTS_WITHOUT_PRIMARY, CART_LIST_PAGE_SIZE, VIEW_ALL_CARTS_MENU_VALUE } from './constants';
+import { MAX_CART_LIST_ITEMS, MAX_SECONDARY_CARTS_WITHOUT_PRIMARY, CART_LIST_PAGE_SIZE, VIEW_ALL_CARTS_MENU_VALUE, CART_LIST_DROPDOWN_VIEWPORT_MARGIN } from './constants';
 export default class CartBadgeUi extends LightningElement {
   static renderMode = 'light';
   _displayMiniCart = false;
@@ -27,18 +27,11 @@ export default class CartBadgeUi extends LightningElement {
   @api
   showCartsList = false;
   @api
-  isB2bStore = false;
-  @api
   defaultPillLabel;
   @api
   cartId;
-  @api
-  isLoggedIn;
   get iconUrl() {
     return `${BasePath}/assets/icons/cart.svg#cart`;
-  }
-  get _cartsListIconStyle() {
-    return `--cart-list-icon-url: url(${BasePath}/assets/images/cartBadgeWithChevron.svg)`;
   }
   get hasItems() {
     return this.totalCartCount ? this.totalCartCount > 0 : false;
@@ -53,8 +46,8 @@ export default class CartBadgeUi extends LightningElement {
   totalCartCount;
   @api
   badgeItemsCount;
-  @wire(AppContextAdapter)
-  _appContext;
+  @wire(SessionContextAdapter)
+  _sessionContext;
   get customStyles() {
     return generateStyleProperties([{
       name: '--com-c-unified-cart-badge-link-color',
@@ -87,6 +80,8 @@ export default class CartBadgeUi extends LightningElement {
   _totalCartsCount = 0;
   _cartsFetchState = 'idle';
   _isCartsMenuOpen = false;
+  _focusFirstItemOnLoad = false;
+  _cartsDropdownOffset = 0;
   _boundHandleOutsideClick = null;
   get _defaultPillLabel() {
     return this.defaultPillLabel || defaultCartLabel;
@@ -117,6 +112,12 @@ export default class CartBadgeUi extends LightningElement {
     const base = 'cart-list-wrapper';
     return this._isCartsMenuOpen ? `${base} menu-open` : base;
   }
+  get _cartsDropdownStyle() {
+    return this._cartsDropdownOffset ? `transform: translateX(${this._cartsDropdownOffset}px)` : undefined;
+  }
+  get _cartsMenuExpanded() {
+    return String(this._isCartsMenuOpen);
+  }
   get _viewAllCartsLabel() {
     return this._totalCartsCount > 0 ? `${viewAllCartsLabel} (${this._totalCartsCount})` : viewAllCartsLabel;
   }
@@ -125,25 +126,54 @@ export default class CartBadgeUi extends LightningElement {
     if (this.showMiniCart) {
       this.handleOpenMiniCart();
     } else if (this.navContext) {
-      const isMultiCartEnabled = Boolean(this._appContext?.data?.commerceMultiCartEnabled);
-      let pageName;
-      if (isMultiCartEnabled && this.isLoggedIn && this.isB2bStore) {
-        pageName = this.cartId ? 'Cart_Detail' : 'Cart_List';
-      } else {
-        pageName = 'Current_Cart';
-      }
       const pageRef = {
         type: 'comm__namedPage',
         attributes: {
-          name: pageName
+          name: 'Current_Cart'
         }
       };
-      if (pageName === 'Cart_Detail' && this.cartId) {
+      if (this.cartId) {
         pageRef.state = {
           recordId: this.cartId
         };
       }
       navigate(this.navContext, pageRef);
+    }
+  }
+  handleCartsTriggerClick(event) {
+    if (this._isCartsMenuOpen) {
+      this.handleCartsListClose();
+    } else {
+      this.handleCartsListOpen();
+      if (event?.detail === 0) {
+        this.focusFirstMenuItemWhenLoaded();
+      }
+    }
+  }
+  handleCartsTriggerKeydown(event) {
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        if (!this._isCartsMenuOpen) {
+          this.handleCartsListOpen();
+        }
+        this.focusFirstMenuItemWhenLoaded();
+        break;
+      case 'Escape':
+        if (this._isCartsMenuOpen) {
+          event.preventDefault();
+          this.closeCartsDropdown();
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  handleCartsFocusOut(event) {
+    const nextFocused = event.relatedTarget;
+    const cartListWrapper = event.currentTarget;
+    if (this._isCartsMenuOpen && nextFocused && !cartListWrapper.contains(nextFocused)) {
+      this.handleCartsListClose();
     }
   }
   handleCartsListOpen() {
@@ -153,6 +183,8 @@ export default class CartBadgeUi extends LightningElement {
   }
   handleCartsListClose() {
     this._isCartsMenuOpen = false;
+    this._focusFirstItemOnLoad = false;
+    this._cartsDropdownOffset = 0;
     this.removeOutsideClickListener();
   }
   addOutsideClickListener() {
@@ -173,10 +205,8 @@ export default class CartBadgeUi extends LightningElement {
       return;
     }
     const cartListWrapper = this.querySelector('.cart-list-wrapper');
-    const target = event.target;
-    if (cartListWrapper && !cartListWrapper.contains(target)) {
+    if (cartListWrapper && !event.composedPath().includes(cartListWrapper)) {
       this.closeCartsDropdown();
-      this.focusMenuTrigger();
     }
   }
   handleCartSelect(event) {
@@ -185,11 +215,11 @@ export default class CartBadgeUi extends LightningElement {
     if (!value || !this.navContext) {
       return;
     }
-    this.closeCartsDropdown();
+    this.handleCartsListClose();
     if (value === VIEW_ALL_CARTS_MENU_VALUE) {
       this.navigateToCartListPage();
     } else {
-      this.navigateToCartDetailPage(value);
+      this.navigateToCartPage(value);
     }
   }
   handleKeyboardClick(event) {
@@ -220,10 +250,12 @@ export default class CartBadgeUi extends LightningElement {
       case 'Escape':
         event.preventDefault();
         this.closeCartsDropdown();
-        this.focusMenuTrigger();
         break;
       case 'Tab':
         this.closeCartsDropdown();
+        if (event.shiftKey) {
+          event.preventDefault();
+        }
         break;
       default:
         break;
@@ -245,6 +277,31 @@ export default class CartBadgeUi extends LightningElement {
       this.focusLastMenuItem();
     }
   }
+  focusFirstMenuItemWhenLoaded() {
+    if (this._hasCartsLoaded) {
+      this.focusFirstMenuItem();
+    } else {
+      this._focusFirstItemOnLoad = true;
+    }
+  }
+  keepCartsDropdownInViewport() {
+    const rect = this.refs?.cartsDropdown?.getBoundingClientRect();
+    if (!rect?.width) {
+      return;
+    }
+    const left = rect.left - this._cartsDropdownOffset;
+    const right = rect.right - this._cartsDropdownOffset;
+    const maxRight = document.documentElement.clientWidth - CART_LIST_DROPDOWN_VIEWPORT_MARGIN;
+    let offset = 0;
+    if (left < CART_LIST_DROPDOWN_VIEWPORT_MARGIN) {
+      offset = CART_LIST_DROPDOWN_VIEWPORT_MARGIN - left;
+    } else if (right > maxRight) {
+      offset = maxRight - right;
+    }
+    if (offset !== this._cartsDropdownOffset) {
+      this._cartsDropdownOffset = offset;
+    }
+  }
   focusFirstMenuItem() {
     const firstItem = this.querySelector('.cart-list-item');
     firstItem?.focus();
@@ -255,26 +312,22 @@ export default class CartBadgeUi extends LightningElement {
     lastItem?.focus();
   }
   focusMenuTrigger() {
-    const menu = this.querySelector('lightning-button-menu');
-    const menuButton = menu?.shadowRoot?.querySelector('button');
+    const menuButton = this.querySelector('.cart-list-trigger');
     menuButton?.focus();
   }
   closeCartsDropdown() {
     if (!this._isCartsMenuOpen) {
       return;
     }
-    this._isCartsMenuOpen = false;
-    this.removeOutsideClickListener();
-    const menu = this.querySelector('lightning-button-menu');
-    const menuButton = menu?.shadowRoot?.querySelector('button');
-    if (menuButton) {
-      menuButton.click();
-    }
+    this.focusMenuTrigger();
+    this.handleCartsListClose();
   }
   fetchCarts() {
     this._cartsFetchState = 'loading';
     getCarts({
-      pageSize: CART_LIST_PAGE_SIZE
+      pageSize: CART_LIST_PAGE_SIZE,
+      pageNumber: 1,
+      collaborationFilter: 'All'
     }).then(data => {
       const carts = Array.isArray(data?.carts) ? data.carts : [];
       this._totalCartsCount = data?.total ?? carts.length;
@@ -282,7 +335,7 @@ export default class CartBadgeUi extends LightningElement {
       this._cartMenuItems = cartsToShow.map(cart => ({
         id: cart.cartId ?? '',
         label: this.buildCartMenuLabel(cart.name, cart.totalProductCount, cart.uniqueProductCount, cart.cartId),
-        isDefault: cart.isSecondary === false
+        isDefault: cart.isSecondary === false && this.isOwnedByCurrentUser(cart.ownerId)
       }));
       this._cartsFetchState = 'success';
     }).catch(() => {
@@ -291,9 +344,16 @@ export default class CartBadgeUi extends LightningElement {
       this._cartsFetchState = 'error';
     });
   }
+  isOwnedByCurrentUser(ownerId) {
+    const currentUserId = this._sessionContext?.data?.userId?.substring(0, 15);
+    if (!currentUserId || !ownerId) {
+      return true;
+    }
+    return ownerId.substring(0, 15) === currentUserId;
+  }
   getCartsToShow(carts) {
-    const primaryCart = carts.find(cart => cart.isSecondary === false);
-    const secondaryCarts = carts.filter(cart => cart.isSecondary === true);
+    const primaryCart = carts.find(cart => cart.isSecondary === false && this.isOwnedByCurrentUser(cart.ownerId));
+    const secondaryCarts = carts.filter(cart => cart !== primaryCart);
     if (primaryCart) {
       return [primaryCart, ...secondaryCarts.slice(0, MAX_CART_LIST_ITEMS - 1)];
     }
@@ -309,12 +369,12 @@ export default class CartBadgeUi extends LightningElement {
       });
     }
   }
-  navigateToCartDetailPage(cartId) {
+  navigateToCartPage(cartId) {
     if (this.navContext) {
       navigate(this.navContext, {
         type: 'comm__namedPage',
         attributes: {
-          name: 'Cart_Detail'
+          name: 'Current_Cart'
         },
         state: {
           recordId: cartId
@@ -343,6 +403,15 @@ export default class CartBadgeUi extends LightningElement {
         name: 'Current_Cart'
       }
     }));
+  }
+  renderedCallback() {
+    if (this._isCartsMenuOpen) {
+      this.keepCartsDropdownInViewport();
+    }
+    if (this._focusFirstItemOnLoad && this._hasCartsLoaded) {
+      this._focusFirstItemOnLoad = false;
+      this.focusFirstMenuItem();
+    }
   }
   disconnectedCallback() {
     this.removeOutsideClickListener();

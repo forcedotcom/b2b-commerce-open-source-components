@@ -47,42 +47,32 @@ button.slds-button_icon:focus {
     vertical-align: middle;
     min-height: 2rem;
 }
-.cart-list-wrapper::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--dxp-s-header-background-color, var(--lwc-colorBackground, #fff));
-    background-image: var(--cart-list-icon-url);
-    background-size: contain;
-    background-repeat: no-repeat;
-    background-position: center;
-    pointer-events: none;
-    z-index: 1;
+.cart-list-icon {
+    width: 2.625rem;
+    height: 1.625rem;
+    color: var(--com-c-unified-cart-badge-link-color, var(--dxp-s-button-color, var(--dxp-g-brand)));
 }
-.cart-list-menu {
-    --sds-c-button-shadow-focus: none;
-    --slds-c-button-shadow-focus: none;
+.cart-list-trigger:hover .cart-list-icon,
+.cart-list-trigger:focus .cart-list-icon,
+.cart-list-wrapper.menu-open .cart-list-icon {
+    color: var(--com-c-unified-cart-badge-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));
 }
-.cart-list-wrapper::after {
-    content: '';
-    position: absolute;
-    left: -3px;
-    top: -3px;
-    right: -3px;
-    bottom: -3px;
-    border: 2px solid transparent;
+.cart-list-trigger:focus {
+    box-shadow: none;
+}
+.cart-list-trigger:focus-visible {
+    outline: 2px solid var(--dxp-g-brand, #0176d3);
+    outline-offset: 1px;
     border-radius: 4px;
-    pointer-events: none;
-    z-index: 2;
 }
-.cart-list-wrapper:focus-within::after {
-    border-color: var(--dxp-g-brand, #0176d3);
-}
-.cart-list-wrapper.menu-open:focus-within::after {
-    border-color: transparent;
+.cart-list-wrapper .cart-list-dropdown {
+    top: 100%;
+    /* The width floor lives on the dropdown, not on its rows, so rows and the error
+       container shrink with it at narrow viewports (WCAG 1.4.10 Reflow at 320px). */
+    min-width: min(18.75rem, calc(100vw - 2rem));
+    max-width: min(20rem, calc(100vw - 2rem));
+    visibility: visible;
+    opacity: 1;
 }
 .cart-list-wrapper ~ .slds-notification-badge.show-notification {
     all: unset !important;
@@ -107,7 +97,6 @@ button.slds-button_icon:focus {
     display: flex;
     align-items: center;
     gap: var(--dxp-g-spacing-small, 0.75rem);
-    min-width: 18.75rem;
     padding: var(--dxp-g-spacing-small, 0.75rem) var(--dxp-g-spacing-medium, 1rem) var(--dxp-g-spacing-small, 0.75rem)
         var(--dxp-g-spacing-large, 1.5rem);
     font-size: var(--dxp-g-font-size-2, 0.75rem);
@@ -117,6 +106,7 @@ button.slds-button_icon:focus {
 }
 .cart-list-item:hover {
     background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+    color: var(--dxp-g-root-contrast, #1c1c1c);
 }
 .cart-list-item-label {
     flex: 1;
@@ -136,7 +126,6 @@ button.slds-button_icon:focus {
     align-items: center;
     justify-content: center;
     gap: var(--dxp-g-spacing-small, 0.75rem);
-    min-width: 18.75rem;
     padding: var(--dxp-g-spacing-large, 1.5rem) var(--dxp-g-spacing-medium, 1rem);
 }
 .cart-list-menu-item {
