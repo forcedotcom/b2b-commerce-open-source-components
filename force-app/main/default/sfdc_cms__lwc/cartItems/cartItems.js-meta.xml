@@ -21,7 +21,7 @@
       <property name="showRemoveItem" type="Boolean" default="true" label="Show remove item option"></property>
       <property name="showModifyItem" type="Boolean" default="true" label="Show modify item option"></property>
       <property name="paginationType" type="String" default="scroll" datasource="java://siteforce.customComponent.datasource.CartItemsPaginationOptionsDataSource" label="Cart Item Pagination"></property>
-      <property name="showSku" type="Boolean" default="true" label="Show SKU" description="Show each product&amp;apos;s SKU ID."></property>
+      <property name="showSku" type="Boolean" default="true" label="Show SKU" description="Show each product&apos;s SKU ID."></property>
       <property name="skuLabel" type="String" default="SKU# {0}" translatable="true" label="SKU Label"></property>
       <property name="showProductImage" type="Boolean" default="true" label="Show product image"></property>
       <property name="imageAspectRatio" type="String" default="1"></property>
@@ -36,7 +36,7 @@
       <property name="productDetailsPillBackgroundColor" type="Color" default="rgb(217, 223, 231)" label="Product Details Pill Background Color"></property>
       <property name="productDetailsPillBorderColor" type="Color" default="rgb(217, 223, 231)" label="Product Details Pill Border Color"></property>
       <property name="productDetailsPillBorderRadius" type="Integer" min="0" max="50" default="8" label="Product Details Pill Border Radius (0px - 50px)" description="A value of 0 will follow the regular button theme border radius setting."></property>
-      <property name="showPricePerUnit" type="Boolean" default="true" label="Show price per unit" description="Show a product&amp;apos;s price per unit on a cart line item."></property>
+      <property name="showPricePerUnit" type="Boolean" default="true" label="Show price per unit" description="Show a product&apos;s price per unit on a cart line item."></property>
       <property name="pricePerUnitFontColor" type="Color" label="Price per Unit Text Color"></property>
       <property name="pricePerUnitFontSize" type="String" default="small" datasource="java://siteforce.customComponent.datasource.SLDSFontSizeDataSource" label="Price per Unit Text Size"></property>
       <property name="showTotalPrices" type="Boolean" default="true" label="Show line item total"></property>

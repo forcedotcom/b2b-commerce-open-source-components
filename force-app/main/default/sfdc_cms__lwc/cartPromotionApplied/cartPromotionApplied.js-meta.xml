@@ -17,13 +17,13 @@
     </targetConfig>
     <targetConfig targets="lightningCommunity__Default">
       <property name="showDiscountAmount" type="Boolean" default="true" label="Show discount amount"></property>
-      <property name="showTermsAndConditions" type="Boolean" default="false" label="Show terms and conditions" description="Terms and conditions are based on the promotion&amp;apos;s settings."></property>
+      <property name="showTermsAndConditions" type="Boolean" default="false" label="Show terms and conditions" description="Terms and conditions are based on the promotion&apos;s settings."></property>
       <property name="termsAndConditionsTitleText" type="String" default="Terms and Conditions" translatable="true" label="Terms and Conditions Header" description="Header for the window that shows terms and conditions for a promotion."></property>
-      <property name="name" type="String" default="{!Promotion.name}" label="Promotion Name" description="This expression provides the name that&amp;apos;s shown for an automatic promotion."></property>
-      <property name="tierLabel" type="String" default="{!Promotion.tierLabel}" label="Promotion Tier Label" description="This expression provides the tier-specific label that&amp;apos;s shown for a tiered promotion."></property>
-      <property name="couponId" type="String" default="{!Promotion.couponId}" label="Coupon ID" description="This expression provides the coupon ID that&amp;apos;s required to show an applied manual promotion."></property>
+      <property name="name" type="String" default="{!Promotion.name}" label="Promotion Name" description="This expression provides the name that&apos;s shown for an automatic promotion."></property>
+      <property name="tierLabel" type="String" default="{!Promotion.tierLabel}" label="Promotion Tier Label" description="This expression provides the tier-specific label that&apos;s shown for a tiered promotion."></property>
+      <property name="couponId" type="String" default="{!Promotion.couponId}" label="Coupon ID" description="This expression provides the coupon ID that&apos;s required to show an applied manual promotion."></property>
       <property name="termsAndConditions" type="String" default="{!Promotion.termsAndConditions}" label="Terms and Conditions" description="This expression provides the terms and conditions for an applied promotion."></property>
-      <property name="couponCode" type="String" default="{!Promotion.couponCode}" label="Coupon Code" description="This expression provides the coupon code that&amp;apos;s shown for a manual promotion."></property>
+      <property name="couponCode" type="String" default="{!Promotion.couponCode}" label="Coupon Code" description="This expression provides the coupon code that&apos;s shown for a manual promotion."></property>
       <property name="backgroundColor" type="Color" default="rgba(255, 255, 255, 0)" label="Background Color"></property>
       <property name="appliedPromotionFontSize" type="String" default="medium" label="Text Size" datasource="java://siteforce.customComponent.datasource.SLDSFontSizeDataSource"></property>
       <property name="appliedPromotionTextColor" type="Color" label="Text Color"></property>

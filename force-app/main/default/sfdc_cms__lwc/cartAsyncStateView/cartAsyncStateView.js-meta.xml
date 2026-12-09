@@ -23,7 +23,7 @@
       <property name="importModalTitleLabel" label="Import Modal Title" type="String" default="Import Cart" translatable="true"></property>
       <property name="importModalSubtitleLabel" label="Import Modal Subtitle" type="String" default="Import using CSV" translatable="true"></property>
       <property name="importUploadFileLabel" label="Upload File Button Label" type="String" default="Upload File" translatable="true"></property>
-      <property name="importDropFileLabel" label="Drag &amp;amp; Drop File Label" type="String" default="or drop file" translatable="true"></property>
+      <property name="importDropFileLabel" label="Drag &amp; Drop File Label" type="String" default="or drop file" translatable="true"></property>
       <property name="importStartImportLabel" label="Start Import Button Label" type="String" default="Start Import" translatable="true"></property>
       <property name="importMappingTitleLabel" label="Mapping Title" type="String" default="Cart Item Identifiers" translatable="true"></property>
       <property name="importCancelButtonLabel" label="Import Cancel Button Label" type="String" default="Cancel" translatable="true"></property>

@@ -19,10 +19,10 @@
       <property name="showImportSection" label="Show Import Section" type="Boolean" default="true" description="Show the Import File section in the New Cart modal. Buyers can upload a file to import cart items."></property>
       <property name="importModalSubtitleLabel" label="Import File Title" type="String" default="Import using CSV (Optional)" translatable="true"></property>
       <property name="importUploadFileLabel" label="Upload File Button Label" type="String" default="Upload File to Import" translatable="true"></property>
-      <property name="importDropFileLabel" label="Drag &amp;amp; Drop File Label" type="String" default="or drop file" translatable="true"></property>
+      <property name="importDropFileLabel" label="Drag &amp; Drop File Label" type="String" default="or drop file" translatable="true"></property>
       <property name="importMappingTitleLabel" label="Mapping Title" type="String" default="Cart Item Identifiers" translatable="true"></property>
       <property name="importCreateWithoutImportLabel" label="Create Without Import Button Label" type="String" default="Create Without Import" translatable="true"></property>
-      <property name="importFinishAndCreateLabel" label="Finish &amp;amp; Create Button Label" type="String" default="Create and Import" translatable="true"></property>
+      <property name="importFinishAndCreateLabel" label="Finish &amp; Create Button Label" type="String" default="Create and Import" translatable="true"></property>
       <property name="variant" label="Button Variant" type="String" default="primary" datasource="java://siteforce.customComponent.datasource.ButtonStyleDataSource"></property>
       <property name="size" label="Button Size" type="String" default="standard" datasource="java://siteforce.customComponent.datasource.ButtonSizeDataSource"></property>
       <property name="width" label="Max Button Width" type="String" default="stretch" datasource="java://siteforce.customComponent.datasource.ButtonStretchDataSource"></property>

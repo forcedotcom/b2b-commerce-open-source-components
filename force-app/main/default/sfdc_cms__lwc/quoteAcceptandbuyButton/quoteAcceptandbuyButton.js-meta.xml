@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67</apiVersion>
   <isExposed>true</isExposed>
-  <masterLabel>Accept Quote &amp;amp; Buy</masterLabel>
+  <masterLabel>Accept Quote &amp; Buy</masterLabel>
   <description>Lets buyers accept an approved quote and proceed to checkout.</description>
   <targets>
     <target>lightningCommunity__Page</target>
@@ -20,12 +20,12 @@
       <property name="variant" label="Button Style" type="String" default="primary" description="Select a button style." datasource="java://siteforce.customComponent.datasource.ButtonStyleDataSource"></property>
       <property name="size" label="Button Size" type="String" default="standard" description="Button sizes are inherited from the Button Theme." datasource="java://siteforce.customComponent.datasource.ButtonSizeDataSource"></property>
       <property name="width" label="Max Button Width" type="String" default="stretch" description="Button width options are inherited from the Button Theme." datasource="java://siteforce.customComponent.datasource.ButtonStretchDataSource"></property>
-      <property name="acceptAndBuyButtonText" label="Button Text" type="String" default="Accept &amp;amp; Buy" translatable="true" description="Text displayed on the Accept and Buy button."></property>
+      <property name="acceptAndBuyButtonText" label="Button Text" type="String" default="Accept &amp; Buy" translatable="true" description="Text displayed on the Accept and Buy button."></property>
       <property name="acceptAndBuyModalTitleText" label="Modal Title Text" type="String" default="Accept quote?" translatable="true" description="Title text for the Accept and Buy confirmation modal."></property>
       <property name="acceptAndBuyModalDescriptionLabel" label="Modal Subtitle Text" type="String" default="Accepting this quote locks the prices and takes you to the default cart to complete the purchase." translatable="true" description="Description text shown in the Accept and Buy confirmation modal."></property>
       <property name="acceptAndBuyModalInfoText" label="Modal Info Text" type="String" default="This action removes any promotions applied to items that are already in the default cart." translatable="true" description="Informational text shown in the Accept and Buy confirmation modal."></property>
       <property name="acceptAndBuyModalCancelButtonLabel" label="Modal Cancel Button Text" type="String" default="Cancel" translatable="true" description="Cancel button label for the Accept and Buy confirmation modal."></property>
-      <property name="acceptAndBuyModalSendRequestButtonLabel" label="Modal Send Request Button Text" type="String" default="Accept &amp;amp; Buy" translatable="true" description="Confirm button label for the Accept and Buy confirmation modal."></property>
+      <property name="acceptAndBuyModalSendRequestButtonLabel" label="Modal Send Request Button Text" type="String" default="Accept &amp; Buy" translatable="true" description="Confirm button label for the Accept and Buy confirmation modal."></property>
       <property name="buyButtonText" label="Button Text" type="String" default="Buy" translatable="true" description="Text displayed on the Buy button."></property>
       <property name="buyModalTitleText" label="Modal Title Text" type="String" default="Complete purchase?" translatable="true" description="Title text for the Buy confirmation modal."></property>
       <property name="buyModalDescriptionLabel" label="Modal Subtitle Text" type="String" default="You&apos;ll be taken to your cart to finalize the purchase." translatable="true" description="Description text shown in the Buy confirmation modal."></property>
@@ -44,7 +44,7 @@
             <designLayoutProperty name="width"></designLayoutProperty>
           </designLayoutItems>
         </designSection>
-        <designSection name="Accept &amp;amp; Buy Button">
+        <designSection name="Accept &amp; Buy Button">
           <designLayoutItems>
             <designLayoutProperty name="acceptAndBuyButtonText"></designLayoutProperty>
             <designLayoutProperty name="acceptAndBuyModalTitleText"></designLayoutProperty>
