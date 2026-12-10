@@ -73,6 +73,48 @@ button.slds-button_icon:focus {
     max-width: min(20rem, calc(100vw - 2rem));
     visibility: visible;
     opacity: 1;
+.cart-list-wrapper::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--com-c-layout-header-background-color, var(--dxp-g-root, #fff));
+    pointer-events: none;
+    z-index: 1;
+}
+.cart-list-menu {
+    --sds-c-button-shadow-focus: none;
+    --slds-c-button-shadow-focus: none;
+}
+.cart-list-wrapper::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--com-c-unified-cart-badge-link-color, var(--dxp-s-button-color, var(--dxp-g-brand)));
+    -webkit-mask: var(--cart-list-icon-url) no-repeat center / contain;
+    mask: var(--cart-list-icon-url) no-repeat center / contain;
+    pointer-events: none;
+    z-index: 2;
+}
+.cart-list-wrapper:hover::after,
+.cart-list-wrapper:focus-within::after {
+    background-color: var(
+        --com-c-unified-cart-badge-link-color-hover,
+        var(--dxp-s-button-color-hover, var(--dxp-g-brand-1))
+    );
+}
+.cart-list-wrapper:focus-within {
+    outline: 2px solid var(--dxp-g-brand, #0176d3);
+    outline-offset: 1px;
+    border-radius: 4px;
+}
+.cart-list-wrapper.menu-open:focus-within {
+    outline-color: transparent;
 }
 .cart-list-wrapper ~ .slds-notification-badge.show-notification {
     all: unset !important;
