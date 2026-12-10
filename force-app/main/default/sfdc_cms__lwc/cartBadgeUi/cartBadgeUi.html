@@ -24,16 +24,35 @@
         <template lwc:elseif={showCartsList}>
             <span
                 class={_cartListWrapperClass}
-                style={_cartsListIconStyle}>
-                <lightning-button-menu
-                    icon-name="utility:cart"
-                    variant="bare"
-                    alternative-text={iconAssistiveText}
+                onfocusout={handleCartsFocusOut}>
+                <button
+                    class="slds-button slds-button_icon cart-list-trigger"
                     title={iconAssistiveText}
-                    menu-alignment="right"
-                    class="cart-list-menu"
-                    onopen={handleCartsListOpen}
-                    onclose={handleCartsListClose}>
+                    aria-haspopup="menu"
+                    aria-expanded={_cartsMenuExpanded}
+                    onclick={handleCartsTriggerClick}
+                    onkeydown={handleCartsTriggerKeydown}>
+                    <svg
+                        class="cart-list-icon"
+                        viewBox="0 0 42 26"
+                        aria-hidden="true"
+                        focusable="false">
+                        <path
+                            d="M8.24261 6.64706H20.3048C21.3997 6.64706 22.1366 7.50471 21.9787 8.58471L21.3997 12.64C21.2734 13.5188 20.6628 14.1541 19.7995 14.3024L10.2744 15.9118L10.4745 16.8012C11.2535 17.0024 11.8852 17.5635 12.201 18.2941H16.157C16.557 17.3624 17.494 16.7059 18.5678 16.7059C20.0206 16.7059 21.1997 17.8918 21.1997 19.3529C21.1997 20.8141 20.0206 22 18.5678 22C17.2939 22 16.2307 21.0894 15.9885 19.8824H12.3694C12.1273 21.0894 11.064 22 9.79016 22C8.33736 22 7.15827 20.8141 7.15827 19.3529C7.15827 18.2094 7.88467 17.2353 8.88479 16.8647L6.45292 5.82118C6.42134 5.68353 6.30554 5.58824 6.15815 5.58824H4.78957C4.35794 5.58824 4 5.22824 4 4.79412C4 4.36 4.35794 4 4.78957 4H6.4424C7.17933 4 7.75834 4.46588 7.91626 5.18588L8.24261 6.64706ZM19.8416 12.4071L20.3785 8.62706C20.4101 8.40471 20.2627 8.23529 20.0416 8.23529H8.60055L9.94808 14.3553L19.5153 12.7459C19.6942 12.7141 19.8206 12.5871 19.8416 12.4071ZM9.79016 20.4118C10.3692 20.4118 10.8429 19.9353 10.8429 19.3529C10.8429 18.7706 10.3692 18.2941 9.79016 18.2941C9.21115 18.2941 8.73741 18.7706 8.73741 19.3529C8.73741 19.9353 9.21115 20.4118 9.79016 20.4118ZM18.5678 18.2941C17.9888 18.2941 17.515 18.7706 17.515 19.3529C17.515 19.9353 17.9888 20.4118 18.5678 20.4118C19.1468 20.4118 19.6205 19.9353 19.6205 19.3529C19.6205 18.7706 19.1468 18.2941 18.5678 18.2941Z"
+                            fill="currentColor"></path>
+                        <path
+                            fill-rule="evenodd"
+                            clip-rule="evenodd"
+                            d="M28.2292 9.73657C28.5348 9.42114 29.0304 9.42114 29.336 9.73657L34 14.5501L38.664 9.73657C38.9696 9.42114 39.4652 9.42114 39.7708 9.73657C40.0764 10.052 40.0764 10.5634 39.7708 10.8788L34.5534 16.2634C34.2478 16.5789 33.7522 16.5789 33.4466 16.2634L28.2292 10.8788C27.9236 10.5634 27.9236 10.052 28.2292 9.73657Z"
+                            fill="currentColor"></path>
+                    </svg>
+                    <span class="slds-assistive-text">{iconAssistiveText}</span>
+                </button>
+                <div
+                    lwc:if={_isCartsMenuOpen}
+                    lwc:ref="cartsDropdown"
+                    class="slds-dropdown slds-dropdown_right cart-list-dropdown"
+                    style={_cartsDropdownStyle}>
                     <!-- Loading State -->
                     <template lwc:if={_isCartsLoading}>
                         <li
@@ -60,35 +79,40 @@
 
                     <!-- Success State -->
                     <template lwc:elseif={_hasCartsLoaded}>
-                        <template
-                            for:each={_cartMenuItems}
-                            for:item="cart">
+                        <div
+                            class="cart-list-items"
+                            role="menu"
+                            aria-label={iconAssistiveText}>
+                            <template
+                                for:each={_cartMenuItems}
+                                for:item="cart">
+                                <div
+                                    key={cart.id}
+                                    class="slds-dropdown__item cart-list-item"
+                                    role="menuitem"
+                                    tabindex="0"
+                                    data-value={cart.id}
+                                    onclick={handleCartSelect}
+                                    onkeydown={handleKeyboardClick}>
+                                    <span class="slds-truncate cart-list-item-label">{cart.label}</span>
+                                    <site-common-pill
+                                        lwc:if={cart.isDefault}
+                                        label-text={_defaultPillLabel}
+                                        class="cart-list-default-pill"></site-common-pill>
+                                </div>
+                            </template>
                             <div
-                                key={cart.id}
-                                class="slds-dropdown__item cart-list-item"
+                                class={_viewAllCartsClass}
                                 role="menuitem"
                                 tabindex="0"
-                                data-value={cart.id}
+                                data-value="viewAll"
                                 onclick={handleCartSelect}
                                 onkeydown={handleKeyboardClick}>
-                                <span class="slds-truncate cart-list-item-label">{cart.label}</span>
-                                <site-common-pill
-                                    lwc:if={cart.isDefault}
-                                    label-text={_defaultPillLabel}
-                                    class="cart-list-default-pill"></site-common-pill>
+                                <span class="slds-truncate">{_viewAllCartsLabel}</span>
                             </div>
-                        </template>
-                        <div
-                            class={_viewAllCartsClass}
-                            role="menuitem"
-                            tabindex="0"
-                            data-value="viewAll"
-                            onclick={handleCartSelect}
-                            onkeydown={handleKeyboardClick}>
-                            <span class="slds-truncate">{_viewAllCartsLabel}</span>
                         </div>
                     </template>
-                </lightning-button-menu>
+                </div>
             </span>
         </template>
         <template lwc:else>

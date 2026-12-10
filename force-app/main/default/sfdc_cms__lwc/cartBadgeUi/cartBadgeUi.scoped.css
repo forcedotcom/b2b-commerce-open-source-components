@@ -47,6 +47,32 @@ button.slds-button_icon:focus {
     vertical-align: middle;
     min-height: 2rem;
 }
+.cart-list-icon {
+    width: 2.625rem;
+    height: 1.625rem;
+    color: var(--com-c-unified-cart-badge-link-color, var(--dxp-s-button-color, var(--dxp-g-brand)));
+}
+.cart-list-trigger:hover .cart-list-icon,
+.cart-list-trigger:focus .cart-list-icon,
+.cart-list-wrapper.menu-open .cart-list-icon {
+    color: var(--com-c-unified-cart-badge-link-color-hover, var(--dxp-s-button-color-hover, var(--dxp-g-brand-1)));
+}
+.cart-list-trigger:focus {
+    box-shadow: none;
+}
+.cart-list-trigger:focus-visible {
+    outline: 2px solid var(--dxp-g-brand, #0176d3);
+    outline-offset: 1px;
+    border-radius: 4px;
+}
+.cart-list-wrapper .cart-list-dropdown {
+    top: 100%;
+    /* The width floor lives on the dropdown, not on its rows, so rows and the error
+       container shrink with it at narrow viewports (WCAG 1.4.10 Reflow at 320px). */
+    min-width: min(18.75rem, calc(100vw - 2rem));
+    max-width: min(20rem, calc(100vw - 2rem));
+    visibility: visible;
+    opacity: 1;
 .cart-list-wrapper::before {
     content: '';
     position: absolute;
@@ -113,7 +139,6 @@ button.slds-button_icon:focus {
     display: flex;
     align-items: center;
     gap: var(--dxp-g-spacing-small, 0.75rem);
-    min-width: 18.75rem;
     padding: var(--dxp-g-spacing-small, 0.75rem) var(--dxp-g-spacing-medium, 1rem) var(--dxp-g-spacing-small, 0.75rem)
         var(--dxp-g-spacing-large, 1.5rem);
     font-size: var(--dxp-g-font-size-2, 0.75rem);
@@ -143,7 +168,6 @@ button.slds-button_icon:focus {
     align-items: center;
     justify-content: center;
     gap: var(--dxp-g-spacing-small, 0.75rem);
-    min-width: 18.75rem;
     padding: var(--dxp-g-spacing-large, 1.5rem) var(--dxp-g-spacing-medium, 1rem);
 }
 .cart-list-menu-item {
