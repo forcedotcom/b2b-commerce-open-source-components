@@ -7,7 +7,7 @@
     <template if:true={canExpressCheckout}>
         <div lwc:if={paymentMethodSetId}>
             <!--Express payment methods currently don't need a return url-->
-            <experience-payment-by-express-container
+            <site-payment-express-container
                 labels={labels}
                 amount={total}
                 section-label={_sectionLabel}
@@ -30,7 +30,7 @@
                 payment-initiation-source={_paymentInitiationSource}
                 maximum-button-count={maximumButtonCount}
                 express-mode={expressMode}
-                deferred-incurrence></experience-payment-by-express-container>
+                deferred-incurrence></site-payment-express-container>
         </div>
     </template>
 </template>

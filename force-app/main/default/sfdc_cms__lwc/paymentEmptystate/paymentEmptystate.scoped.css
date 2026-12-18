@@ -1,0 +1,12 @@
+.emptyStateTitle {
+    display: flex;
+    justify-content: center;
+    margin: 1em 0;
+    font-size: var(--dxp-s-text-heading-small-font-size, 1.5rem);
+    font-weight: normal;
+}
+
+.emptyStateDescription {
+    display: flex;
+    justify-content: center;
+}
