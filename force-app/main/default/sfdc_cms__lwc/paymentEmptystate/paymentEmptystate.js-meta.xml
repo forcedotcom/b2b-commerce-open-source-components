@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <masterLabel>Payment Empty State</masterLabel>
+  <description>Shows an illustration with a title and description when payment content can&apos;t be displayed.</description>
+  <apiVersion>67</apiVersion>
+  <isExposed>true</isExposed>
+  <capabilities>
+    <capability>lightning__ServerRenderable</capability>
+  </capabilities>
+</LightningComponentBundle>

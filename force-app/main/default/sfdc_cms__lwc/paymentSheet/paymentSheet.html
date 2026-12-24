@@ -1,0 +1,27 @@
+<template lwc:render-mode="light">
+    <template lwc:if={paymentDataReady}>
+        <site-payment-sheet-form
+            amount={amount}
+            payment-method-set={paymentMethodSet}
+            saved-payment-methods={savedPaymentMethods}
+            use-manual-capture={useManualCapture}
+            sepa-debit-mandate={sepaDebitMandate}
+            payment-redirect-return-url={paymentRedirectReturnUrl}
+            enforce-saved-payment-method={enforceSavedPaymentMethod}
+            enable-saved-payment-methods={enableSavedPaymentMethods}
+            enable-business-ach={businessAchAllowedAndEnabled}
+            create-intent-function={paymentIntentCreationFn}
+            labels={labels}
+            maximum-initial-payment-methods={maximumInitialPaymentMethods}
+            prefer-legacy-forms={preferLegacyForms}
+            currency={currency}
+            empty-state-title={emptyStateTitle}
+            empty-state-description={emptyStateDescription}
+            onpaymentmethodselected={handlePaymentMethodSelected}
+            onpaymentmethodchanged={handlePaymentMethodChanged}
+            onpaymentsheetloaded={handlePaymentSheetLoaded}
+            onpaymentapproved={handlePaymentApproved}
+            onmetadataloaded={handleMetadataLoaded}
+            lwc:ref="paymentSheetForm"></site-payment-sheet-form>
+    </template>
+</template>

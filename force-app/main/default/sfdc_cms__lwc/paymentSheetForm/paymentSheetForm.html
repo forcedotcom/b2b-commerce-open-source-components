@@ -1,0 +1,11 @@
+<template lwc:render-mode="light">
+    <div
+        sf-payments-checkout
+        lwc:ref="sfPaymentsCheckout"></div>
+
+    <div lwc:if={showEmptyState}>
+        <site-payment-emptystate
+            empty-state-title={emptyStateTitle}
+            empty-state-description={emptyStateDescription}></site-payment-emptystate>
+    </div>
+</template>

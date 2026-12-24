@@ -1,0 +1,35 @@
+div[sf-payments-checkout] .slds-form-element {
+    margin-bottom: var(--dxp-spacing-medium, 1rem);
+}
+
+div[sf-payments-checkout] .slds-form-element_stacked {
+    padding: 0;
+}
+
+div[sf-payments-checkout] .slds-form-element_compound .slds-form-element__row,
+div[sf-payments-checkout] .slds-form-element_compound .slds-form-element {
+    margin-bottom: 0;
+}
+
+div[sf-payments-checkout] .sfpp-component .sfpp-view-all {
+    --sds-c-button-spacing-block-start: 0;
+    --sds-c-button-spacing-block-end: 0;
+    color: var(--dxp-s-link-text-color, #1c1c1c);
+    font-size: var(--dxp-s-body-font-size, 0.875rem);
+    font-weight: var(--dxp-s-body-font-weight, 400);
+    line-height: var(--dxp-s-body-line-height, 1.28);
+    text-decoration: var(--dxp-s-link-text-decoration, none);
+}
+
+div[sf-payments-checkout] .sfpp-component .sfpp-view-all:hover {
+    color: var(--dxp-s-link-text-color-hover, #1c1c1c);
+    text-decoration: var(--dxp-s-link-text-decoration-hover, underline);
+}
+
+div[sf-payments-checkout] .sfpp-component .sfpp-view-all:focus {
+    text-decoration: var(--dxp-s-link-text-decoration-focus, underline);
+}
+
+div[sf-payments-checkout] .sfpp-accordion__summary:has(.sfpp-accordion__summary-action:focus) .slds-radio_faux {
+    box-shadow: var(--slds-c-radio-shadow-focus, 0 0 3px var(--dxp-g-brand-1, --sds-c-radio-shadow-focus));
+}
